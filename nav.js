@@ -20,6 +20,7 @@
                         ['CodePartTwo', '/linux/Easy/CodePartTwo'],
                         ['Conversor', '/linux/Easy/Conversor'],
                         ['Data', '/linux/Easy/Data'],
+                        ['DoubleTake', '/linux/Easy/DoubleTake'],
                         ['Orion', '/linux/Easy/Orion'],
                     ],
                 },
