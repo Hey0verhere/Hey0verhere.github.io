@@ -22,6 +22,7 @@
                         ['Data', '/linux/Easy/Data'],
                         ['DoubleTake', '/linux/Easy/DoubleTake'],
                         ['Orion', '/linux/Easy/Orion'],
+                        ['Paperwork', '/linux/Easy/Paperwork'],
                     ],
                 },
                 {
