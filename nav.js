@@ -21,6 +21,7 @@
                         ['Conversor', '/linux/Easy/Conversor'],
                         ['Data', '/linux/Easy/Data'],
                         ['DoubleTake', '/linux/Easy/DoubleTake'],
+                        ['LinkVortex', '/linux/Easy/LinkVortex'],
                         ['Orion', '/linux/Easy/Orion'],
                         ['Paperwork', '/linux/Easy/Paperwork'],
                     ],
