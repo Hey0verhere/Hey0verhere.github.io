@@ -1,0 +1,28 @@
+name: Hide comments that contain links
+
+on:
+  discussion_comment:
+    types: [created, edited]
+
+permissions:
+  discussions: write
+
+jobs:
+  hide-links:
+    # Never hide the owner's own comments.
+    if: github.event.comment.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Minimize the comment if it contains a URL
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BODY: ${{ github.event.comment.body }}
+          NODE_ID: ${{ github.event.comment.node_id }}
+        run: |
+          # Matches http(s)://, www., and bare domains with common TLDs.
+          if printf '%s' "$BODY" | grep -Eiq '(https?://|www\.|\b[a-z0-9-]+\.(com|net|org|io|ru|xyz|info|biz|co|me|gg|top|site|online|link|click)\b)'; then
+            echo "Comment contains a URL; minimizing as spam."
+            gh api graphql -f query='mutation($id: ID!) { minimizeComment(input: {subjectId: $id, classifier: SPAM}) { minimizedComment { isMinimized } } }' -f id="$NODE_ID"
+          else
+            echo "No URL found; leaving the comment visible."
+          fi
