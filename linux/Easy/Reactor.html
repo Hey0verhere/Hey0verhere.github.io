@@ -299,7 +299,7 @@
 <div class="terminal-box">cat reactor.db 
 ...&lt;SNIP&gt;...
 
-i�iJM5engineer[REDACTED]operatorengineer@reactor.htb</div>
+i�iJM5engineer39d97110eafe2a9a68639812cd271e8eoperatorengineer@reactor.htb</div>
 <p>A cleaner option was to copy the file to my machine.</p>
 <div class="terminal-box">node@reactor:/opt/reactor-app$  base64 -w0 reactor.db
 U1FMaXRl...&lt;SNIP&gt;....1JTkFM</div>
@@ -309,8 +309,8 @@ $ sqlite3 -header -column reactor.db "select * from users;"
 
 id  username  password_hash                     role           email               
 --  --------  --------------------------------  -------------  --------------------
-1   admin     [REDACTED]                        administrator  admin@reactor.htb   
-2   engineer  [REDACTED]                        operator       engineer@reactor.htb</div>
+1   admin     a203b22191d744a4e70ada5c101b17b8  administrator  admin@reactor.htb   
+2   engineer  39d97110eafe2a9a68639812cd271e8e  operator       engineer@reactor.htb</div>
 
 <h2 id="user">User Access</h2>
 <p>I copied the <code>hashes</code> and got the password for <span class="user">engineer</span> from <a href="https://crackstation.net/">CrackStation</a>. The password is <span class="pass">reactor1</span>.</p>
@@ -328,7 +328,7 @@ id  username  password_hash                     role           email
 <p>Now that I was connected as <span class="user">engineer</span>, I checked which ports were running on the machine.</p>
 <div class="terminal-box">engineer@reactor:~$ ss -tulpn
 
-tcp        LISTEN      0           511                   127.0.0.1:9229                  0.0.0.0:*                      </div>
+tcp   LISTEN   0  511  127.0.0.1:9229  0.0.0.0:*
 <p>I set up port forwarding so I could check what was running on localhost from my own machine.</p>
 <div class="terminal-box">$ ssh -L 9229:127.0.0.1:9229 engineer@10.129.245.214</div>
 <p>When I tried to check what was running, I got an unexpected response.</p>
