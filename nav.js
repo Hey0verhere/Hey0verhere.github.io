@@ -24,6 +24,7 @@
                         ['LinkVortex', '/linux/Easy/LinkVortex'],
                         ['Orion', '/linux/Easy/Orion'],
                         ['Paperwork', '/linux/Easy/Paperwork'],
+                        ['Perfection', '/linux/Easy/Perfection'],
                         ['Reactor', '/linux/Easy/Reactor'],
                     ],
                 },
